@@ -38,9 +38,9 @@ export const redisConnectionOptions: RedisOptions = getRedisConnectionOptions();
 export const redisClient = new Redis(redisConnectionOptions);
 
 redisClient.on('connect', () => {
-  console.log('✅ Redis connected successfully.');
+  console.log('Redis connected successfully.');
 });
 
 redisClient.on('error', (err) => {
-  console.error('❌ Redis connection error:', err.message);
+  console.error('Redis connection error:', err.message);
 });

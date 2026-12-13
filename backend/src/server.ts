@@ -8,16 +8,16 @@ const app = createApp();
 const startServer = async () => {
   try {
     // 1. Khởi động Worker chạy ngầm xử lý tài liệu (BullMQ)
-    console.log('🔄 Đang khởi tạo BullMQ Worker xử lý tài liệu...');
+    console.log('Đang khởi tạo BullMQ Worker xử lý tài liệu...');
     const worker = initDocumentWorker();
 
     // 2. Khởi động Express HTTP Server
     const server = app.listen(env.PORT, () => {
       console.log(`===============================================`);
-      console.log(`🚀 DocQA Backend Server đang chạy tại:`);
-      console.log(`👉 Local: http://localhost:${env.PORT}`);
-      console.log(`👉 API Health: http://localhost:${env.PORT}/api/v1/health`);
-      console.log(`👉 Môi trường: ${env.NODE_ENV}`);
+      console.log(`DocQA Backend Server đang chạy tại:`);
+      console.log(`Local: http://localhost:${env.PORT}`);
+      console.log(`API Health: http://localhost:${env.PORT}/api/v1/health`);
+      console.log(`Môi trường: ${env.NODE_ENV}`);
       console.log(`===============================================`);
     });
 
@@ -27,7 +27,7 @@ const startServer = async () => {
       if (worker) await worker.close();
       await prisma.$disconnect();
       server.close(() => {
-        console.log('✅ Máy chủ đã dừng an toàn.');
+        console.log('Máy chủ đã dừng an toàn.');
         process.exit(0);
       });
     };
@@ -35,7 +35,7 @@ const startServer = async () => {
     process.on('SIGINT', () => shutdown('SIGINT'));
     process.on('SIGTERM', () => shutdown('SIGTERM'));
   } catch (error) {
-    console.error('❌ Lỗi khi khởi động Server:', error);
+    console.error('Lỗi khi khởi động Server:', error);
     process.exit(1);
   }
 };
